@@ -26,7 +26,7 @@ Open `http://EC2_PUBLIC_IP:5000`. For a temporary lab, allow inbound TCP 5000 on
 
 ## Jenkins prerequisites
 1. Jenkins build agent has Python 3, venv support, pip and Git.
-2. Jenkins build agent has SonarScanner CLI available as `sonar-scanner` on PATH.
+2. Configure a Jenkins SonarQube Scanner installation named `SonarScanner` under Manage Jenkins > Tools.
 3. Jenkins has the SonarQube Scanner plugin installed.
 4. Jenkins > Manage Jenkins > System has a SonarQube server named exactly `SonarQube`.
 5. SonarQube token is stored in Jenkins credentials and selected in that server configuration.
