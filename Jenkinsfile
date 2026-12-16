@@ -1,6 +1,6 @@
 pipeline {
     // Replace this with the exact label configured on your SSH build agent.
-    agent { label 'YOUR_AGENT_LABEL' }
+    agent any
 
     options {
         timestamps()
