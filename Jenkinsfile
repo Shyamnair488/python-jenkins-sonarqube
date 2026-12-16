@@ -55,23 +55,23 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                            set -eu
+                        set -eu
 
-                            echo "Checking SonarQube configuration..."
-                            command -v sonar-scanner
-                            test -n "$SONAR_HOST_URL"
-                            test -n "$SONAR_AUTH_TOKEN"
-                            echo "SonarQube URL: $SONAR_HOST_URL"
-                            echo "Authentication token is configured."
+                        echo "Checking SonarQube configuration..."
+                        command -v sonar-scanner
+                        test -n "$SONAR_HOST_URL"
+                        test -n "$SONAR_AUTH_TOKEN"
+                        echo "SonarQube URL: $SONAR_HOST_URL"
+                        echo "Authentication token is configured."
 
-                            sonar-scanner \
-                              -Dsonar.projectKey=ec2-python-dashboard \
-                              -Dsonar.projectName="EC2 Python System Dashboard" \
-                              -Dsonar.sources=app.py,templates \
-                              -Dsonar.tests=tests \
-                              -Dsonar.test.inclusions=tests/**/*.py \
-                              -Dsonar.python.coverage.reportPaths=coverage.xml \
-                              -Dsonar.exclusions=**/.venv/**,**/__pycache__/**
+                        sonar-scanner \
+                          -Dsonar.projectKey=ec2-python-dashboard \
+                          -Dsonar.projectName="EC2 Python System Dashboard" \
+                          -Dsonar.sources=app.py,templates \
+                          -Dsonar.tests=tests \
+                          -Dsonar.test.inclusions=tests/**/*.py \
+                          -Dsonar.python.coverage.reportPaths=coverage.xml \
+                          -Dsonar.exclusions=**/.venv/**,**/__pycache__/**
                     '''
                 }
             }
