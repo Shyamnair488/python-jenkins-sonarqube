@@ -53,19 +53,18 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                script {
-                    def scannerHome = tool 'SonarScanner'
-                    withSonarQubeEnv('SonarQube') {
-                        sh """
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
                             set -eu
 
                             echo "Checking SonarQube configuration..."
-                            test -n "\$SONAR_HOST_URL"
-                            test -n "\$SONAR_AUTH_TOKEN"
-                            echo "SonarQube URL: \$SONAR_HOST_URL"
+                            command -v sonar-scanner
+                            test -n "$SONAR_HOST_URL"
+                            test -n "$SONAR_AUTH_TOKEN"
+                            echo "SonarQube URL: $SONAR_HOST_URL"
                             echo "Authentication token is configured."
 
-                            "${scannerHome}/bin/sonar-scanner" \
+                            sonar-scanner \
                               -Dsonar.projectKey=ec2-python-dashboard \
                               -Dsonar.projectName="EC2 Python System Dashboard" \
                               -Dsonar.sources=app.py,templates \
@@ -73,8 +72,7 @@ pipeline {
                               -Dsonar.test.inclusions=tests/**/*.py \
                               -Dsonar.python.coverage.reportPaths=coverage.xml \
                               -Dsonar.exclusions=**/.venv/**,**/__pycache__/**
-                        """
-                    }
+                    '''
                 }
             }
         }
