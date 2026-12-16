@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EC2 System Dashboard</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #101827; color: #e8eef8; }
+    main { max-width: 960px; margin: 48px auto; padding: 24px; }
+    .intro, .panel { background: #1b2940; border: 1px solid #34445e; border-radius: 14px; padding: 22px; }
+    .intro { margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; }
+    p { color: #b7c5d9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .metric { background: #263751; border-radius: 10px; padding: 16px; }
+    .label { color: #9fb2cc; font-size: .85rem; }
+    .value { font-size: 1.15rem; font-weight: 650; overflow-wrap: anywhere; margin-top: 6px; }
+    a { color: #7dd3fc; }
+    footer { margin-top: 18px; color: #9fb2cc; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="intro">
+    <h1>EC2 System Dashboard</h1>
+    <p>Live host information from this Python application instance.</p>
+    <p>Health endpoint: <a href="/health">/health</a> · JSON API: <a href="/api/system">/api/system</a></p>
+  </section>
+  <section class="panel">
+    <div class="grid">
+      {% for label, value in [
+        ("Hostname", details.hostname),
+        ("Operating system", details.operating_system),
+        ("Python version", details.python_version),
+        ("Architecture", details.architecture),
+        ("Processor", details.processor),
+        ("CPU count", details.cpu_count),
+        ("System uptime (seconds)", details.uptime_seconds),
+        ("Root disk total (GB)", details.root_disk_total_gb),
+        ("Root disk used (GB)", details.root_disk_used_gb),
+        ("Root disk free (GB)", details.root_disk_free_gb),
+        ("Started at (UTC)", details.application_started_at_utc)
+      ] %}
+      <article class="metric"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></article>
+      {% endfor %}
+    </div>
+  </section>
+  <footer>Demo application for Jenkins CI and SonarQube analysis.</footer>
+</main>
+</body>
+</html>
